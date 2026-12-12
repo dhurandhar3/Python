@@ -1,0 +1,123 @@
+3). Write a Python program using the re module to validate a password according to the following conditions:
+- At least eight characters long.
+- Contains at least one uppercase letter.
+- Contains at least one lowercase letter.
+- Contains at least one digit.
+- Contains at least one special character.
+Display whether the password satisfies all the conditions.
+
+
+
+import re
+
+password = input("Enter a password to validate: ")
+
+pattern = r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&#^()_+=-]).{8,}$"
+
+if re.match(pattern, password):
+    print("The password satisfies all the conditions. It is valid.")
+else:
+    print("The password does not satisfy all the conditions. It is invalid.")
+
+
+
+Output
+Enter a password to validate: Python@123
+The password satisfies all the conditions. It is valid.
+
+
+
+
+
+4). Write a Python program to accept a paragraph and perform the following operations:
+- Count the number of words.
+- Count the occurrences of a specified word.
+- Display words beginning with a vowel.
+- Create a list of words containing more than five characters.
+
+
+
+import string
+
+paragraph = input("Enter a paragraph: ")
+target_word = input("Enter the word to count occurrences: ")
+
+cleaned_words = [word.strip(string.punctuation) for word in paragraph.split()]
+
+word_count = len(cleaned_words)
+target_count = sum(1 for word in cleaned_words if word.lower() == target_word.lower())
+vowels = ('a', 'e', 'i', 'o', 'u')
+vowel_words = [word for word in cleaned_words if word.lower().startswith(vowels)]
+long_words = [word for word in cleaned_words if len(word) > 5]
+
+print("Total number of words:", word_count)
+print(f"Occurrences of '{target_word}':", target_count)
+print("Words beginning with a vowel:", vowel_words)
+print("Words with more than five characters:", long_words)
+
+
+
+Output
+Enter a paragraph: Python is an amazing programming language. It is easy to learn and very powerful.
+Enter the word to count occurrences: is
+Total number of words: 14
+Occurrences of 'is': 2
+Words beginning with a vowel: ['is', 'an', 'amazing', 'It', 'is', 'easy', 'and']
+Words with more than five characters: ['Python', 'amazing', 'programming', 'language', 'powerful']
+
+
+
+
+
+5). Write a Python program to accept the names and marks of five students and store them in a dictionary. Perform the following operations:
+- Display all student names and marks.
+- Find the student with the highest marks.
+- Calculate and display the average marks.
+- Display the names of students who scored above the average.
+
+
+
+students = {}
+
+for i in range(5):
+    name = input(f"Enter name of student {i + 1}: ")
+    marks = float(input(f"Enter marks of {name}: "))
+    students[name] = marks
+
+print("\nStudent Names and Marks:")
+for name, marks in students.items():
+    print(f"{name}: {marks}")
+
+top_student = max(students, key=students.get)
+print(f"\nStudent with the highest marks: {top_student} ({students[top_student]})")
+
+average_marks = sum(students.values()) / len(students)
+print(f"Average marks: {average_marks:.2f}")
+
+above_average = [name for name, marks in students.items() if marks > average_marks]
+print("Students who scored above average:", above_average)
+
+
+
+Output
+Enter name of student 1: Alice
+Enter marks of Alice: 85
+Enter name of student 2: Bob
+Enter marks of Bob: 72
+Enter name of student 3: Charlie
+Enter marks of Charlie: 91
+Enter name of student 4: Diana
+Enter marks of Diana: 68
+Enter name of student 5: Evan
+Enter marks of Evan: 84
+
+Student Names and Marks:
+Alice: 85.0
+Bob: 72.0
+Charlie: 91.0
+Diana: 68.0
+Evan: 84.0
+
+Student with the highest marks: Charlie (91.0)
+Average marks: 80.00
+Students who scored above average: ['Alice', 'Charlie', 'Evan']

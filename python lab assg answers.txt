@@ -1,0 +1,1694 @@
+1. Write a Python program to compute the Greatest Common Divisor (GCD) of two numbers without using any built-in function.
+
+
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+while b != 0:
+    a, b = b, a % b
+
+print("GCD is:", a)
+
+
+
+Output
+Enter first number: 48
+Enter second number: 18
+GCD is: 6
+
+
+
+
+
+2. Write a Python program to print all prime numbers in the interval from 3 to 1000, including both 3 and 1000.
+
+
+
+primes = []
+for num in range(3, 1001):
+    is_prime = True
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        primes.append(num)
+
+print("Prime numbers from 3 to 1000:")
+print(primes)
+
+
+
+Output
+Prime numbers from 3 to 1000:
+[3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, ..., 977, 983, 991, 997]
+
+
+
+
+
+3. Write a Python program to find the factorial of a given number.
+
+
+
+n = int(input("Enter a number: "))
+fact = 1
+for i in range(1, n + 1):
+    fact *= i
+print(f"Factorial of {n} is {fact}")
+
+
+
+Output
+Enter a number: 5
+Factorial of 5 is 120
+
+
+
+
+
+4. Write a Python program to print the following pattern:
+A
+AB
+ABC
+ABCD
+ABCDE
+
+
+
+for i in range(1, 6):
+    for j in range(65, 65 + i):
+        print(chr(j), end="")
+    print()
+
+
+
+Output
+A
+AB
+ABC
+ABCD
+ABCDE
+
+
+
+
+
+5. Write a Python program to find and display all numbers between 2000 and 3200 (both inclusive) that are divisible by 7 but are not multiples of 5.
+
+
+
+result = [str(n) for n in range(2000, 3201) if n % 7 == 0 and n % 5 != 0]
+print(", ".join(result))
+
+
+
+Output
+2002, 2009, 2016, 2023, 2037, 2044, 2051, 2058, ..., 3178, 3192, 3199
+
+
+
+
+
+6. Write a Python program to accept a string of exactly 10 characters from the user and print True if any character occurs consecutively five times in the string; otherwise, print False.
+
+
+
+s = input("Enter a string of exactly 10 characters: ")
+
+if len(s) != 10:
+    print("Invalid input! String must be exactly 10 characters.")
+else:
+    found = any(s[i:i+5] == s[i] * 5 for i in range(len(s) - 4))
+    print(found)
+
+
+
+Output
+Enter a string of exactly 10 characters: abcccccd12
+True
+
+
+
+
+
+7. Write a Python program to demonstrate any five commonly used string methods with suitable examples.
+
+
+
+text = "  python programming  "
+
+print("1. strip():", text.strip())
+print("2. upper():", text.strip().upper())
+print("3. replace():", text.strip().replace("python", "Java"))
+print("4. split():", text.strip().split())
+print("5. find():", text.strip().find("prog"))
+
+
+
+Output
+1. strip(): python programming
+2. upper(): PYTHON PROGRAMMING
+3. replace(): Java programming
+4. split(): ['python', 'programming']
+5. find(): 7
+
+
+
+
+
+8. Write a Python program to demonstrate any five commonly used list methods with suitable examples.
+
+
+
+nums = [10, 20, 30]
+
+nums.append(40)
+print("1. append(40):", nums)
+
+nums.insert(1, 15)
+print("2. insert(1, 15):", nums)
+
+nums.remove(20)
+print("3. remove(20):", nums)
+
+popped = nums.pop()
+print("4. pop():", popped, "-> List:", nums)
+
+nums.reverse()
+print("5. reverse():", nums)
+
+
+
+Output
+1. append(40): [10, 20, 30, 40]
+2. insert(1, 15): [10, 15, 20, 30, 40]
+3. remove(20): [10, 15, 30, 40]
+4. pop(): 40 -> List: [10, 15, 30]
+5. reverse(): [30, 15, 10]
+
+
+
+
+
+9. Write a Python program to demonstrate any five commonly used tuple operations or built-in functions with suitable examples.
+
+
+
+t = (10, 20, 30, 20, 50)
+
+print("1. len():", len(t))
+print("2. max():", max(t))
+print("3. min():", min(t))
+print("4. count(20):", t.count(20))
+print("5. index(30):", t.index(30))
+
+
+
+Output
+1. len(): 5
+2. max(): 50
+3. min(): 10
+4. count(20): 2
+5. index(30): 2
+
+
+
+
+
+10. Write a Python program to demonstrate any five commonly used dictionary methods with suitable examples.
+
+
+
+student = {"name": "Alice", "age": 21, "course": "MCA"}
+
+print("1. keys():", list(student.keys()))
+print("2. values():", list(student.values()))
+print("3. get('age'):", student.get("age"))
+
+student.update({"grade": "A"})
+print("4. update():", student)
+
+student.pop("age")
+print("5. pop('age'):", student)
+
+
+
+Output
+1. keys(): ['name', 'age', 'course']
+2. values(): ['Alice', 21, 'MCA']
+3. get('age'): 21
+4. update(): {'name': 'Alice', 'age': 21, 'course': 'MCA', 'grade': 'A'}
+5. pop('age'): {'name': 'Alice', 'course': 'MCA', 'grade': 'A'}
+
+
+
+
+
+11. Write a Python program to find the sum and product of all elements in a given list.
+
+
+
+nums = [2, 3, 4, 5]
+total_sum = sum(nums)
+product = 1
+for n in nums:
+    product *= n
+
+print("List:", nums)
+print("Sum:", total_sum)
+print("Product:", product)
+
+
+
+Output
+List: [2, 3, 4, 5]
+Sum: 14
+Product: 120
+
+
+
+
+
+12. Write a Python program to find and display the common elements present in two given lists.
+
+
+
+list1 = [1, 2, 3, 4, 5]
+list2 = [4, 5, 6, 7, 8]
+
+common = list(set(list1) & set(list2))
+print("Common elements:", common)
+
+
+
+Output
+Common elements: [4, 5]
+
+
+
+
+
+13. Write a Python program to create two sets and find their union, intersection, difference, and symmetric difference using both set methods and set operators.
+
+
+
+s1 = {1, 2, 3, 4}
+s2 = {3, 4, 5, 6}
+
+print("Union (method):", s1.union(s2))
+print("Union (operator):", s1 | s2)
+
+print("Intersection (method):", s1.intersection(s2))
+print("Intersection (operator):", s1 & s2)
+
+print("Difference (method):", s1.difference(s2))
+print("Difference (operator):", s1 - s2)
+
+print("Symmetric Difference (method):", s1.symmetric_difference(s2))
+print("Symmetric Difference (operator):", s1 ^ s2)
+
+
+
+Output
+Union (method): {1, 2, 3, 4, 5, 6}
+Union (operator): {1, 2, 3, 4, 5, 6}
+Intersection (method): {3, 4}
+Intersection (operator): {3, 4}
+Difference (method): {1, 2}
+Difference (operator): {1, 2}
+Symmetric Difference (method): {1, 2, 5, 6}
+Symmetric Difference (operator): {1, 2, 5, 6}
+
+
+
+
+
+14. Write a Python program to sort a dictionary by its keys and by its values in ascending order.
+
+
+
+data = {"banana": 3, "apple": 5, "cherry": 1, "date": 2}
+
+by_keys = dict(sorted(data.items()))
+by_values = dict(sorted(data.items(), key=lambda item: item[1]))
+
+print("Sorted by keys:", by_keys)
+print("Sorted by values:", by_values)
+
+
+
+Output
+Sorted by keys: {'apple': 5, 'banana': 3, 'cherry': 1, 'date': 2}
+Sorted by values: {'cherry': 1, 'date': 2, 'banana': 3, 'apple': 5}
+
+
+
+
+
+15. Write a Python program to count the frequency of each character in a given string and store the results in a dictionary.
+
+
+
+s = input("Enter a string: ")
+freq = {}
+for ch in s:
+    freq[ch] = freq.get(ch, 0) + 1
+
+print("Character frequency:", freq)
+
+
+
+Output
+Enter a string: programming
+Character frequency: {'p': 1, 'r': 2, 'o': 1, 'g': 2, 'a': 1, 'm': 2, 'i': 1, 'n': 1}
+
+
+
+
+
+16. Write a Python program to convert the last character of each word in a given string to uppercase.
+
+
+
+text = input("Enter a string: ")
+words = text.split()
+result = " ".join(w[:-1] + w[-1].upper() for w in words)
+print("Output:", result)
+
+
+
+Output
+Enter a string: python is programming language
+Output: pythoN iS programminG languagE
+
+
+
+
+
+17. Write a Python program using list comprehension to create a separate list containing only those elements from the given list that consist entirely of digits. Convert the selected elements into integers.
+
+
+
+input_list = ['hello', 'm', '44', 'welcome99', '360']
+output_list = [int(x) for x in input_list if x.isdigit()]
+print("Output:", output_list)
+
+
+
+Output
+Output: [44, 360]
+
+
+
+
+
+18. Using dictionary comprehension, create a dictionary containing the numbers from 1 to 10 as keys and their cubes as values.
+
+
+
+cubes = {x: x ** 3 for x in range(1, 11)}
+print(cubes)
+
+
+
+Output
+{1: 1, 2: 8, 3: 27, 4: 64, 5: 125, 6: 216, 7: 343, 8: 512, 9: 729, 10: 1000}
+
+
+
+
+
+19. Write a Python program to create a list of numbers from 1 to 20 and create a new list containing only the even numbers using list comprehension.
+
+
+
+numbers = list(range(1, 21))
+evens = [n for n in numbers if n % 2 == 0]
+print("Even numbers:", evens)
+
+
+
+Output
+Even numbers: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+
+
+
+
+20. Write a Python program to sort a list of tuples containing (name, age, height) in ascending order (priority: name, then age, then height). Accept the tuples from the user.
+
+
+
+n = int(input("Enter number of records: "))
+records = []
+for _ in range(n):
+    name, age, height = input("Enter name,age,height: ").split(",")
+    records.append((name.strip(), int(age), int(height)))
+
+records.sort(key=lambda x: (x[0], x[1], x[2]))
+print("Sorted records:", records)
+
+
+
+Output
+Enter number of records: 3
+Enter name,age,height: Tom,19,80
+Enter name,age,height: John,20,90
+Enter name,age,height: Tom,19,75
+Sorted records: [('John', 20, 90), ('Tom', 19, 75), ('Tom', 19, 80)]
+
+
+
+
+
+21. Write a Python program to compute the frequency of each word in a given input text. Store the word frequencies in a dictionary and display the dictionary after sorting the keys in alphanumeric order.
+
+
+
+text = input("Enter text: ")
+words = text.split()
+freq = {}
+for w in words:
+    freq[w] = freq.get(w, 0) + 1
+
+sorted_freq = dict(sorted(freq.items()))
+print("Sorted Word Frequencies:", sorted_freq)
+
+
+
+Output
+Enter text: python is easy and python is fun
+Sorted Word Frequencies: {'and': 1, 'easy': 1, 'fun': 1, 'is': 2, 'python': 2}
+
+
+
+
+
+22. Write a Python program to find all pairs of indices of elements in a given list whose values add up to a specified target value.
+
+
+
+numbers = [10, 20, 10, 40, 50, 60, 70]
+target = 50
+
+for i in range(len(numbers)):
+    for j in range(i + 1, len(numbers)):
+        if numbers[i] + numbers[j] == target:
+            print((i, j))
+
+
+
+Output
+(0, 3)
+(2, 3)
+
+
+
+
+
+23. A government wants to provide student loans to eligible students. A student is eligible if their age is between 17 and 21 years (inclusive) and their academic score is at least 80%. Write a Python program to accept the student's name, age, and academic marks and display whether the student is eligible for the loan.
+
+
+
+name = input("Enter student name: ")
+age = int(input("Enter student age: "))
+marks = float(input("Enter academic percentage: "))
+
+if 17 <= age <= 21 and marks >= 80:
+    print(f"{name} is eligible for the student loan.")
+else:
+    print(f"{name} is not eligible for the student loan.")
+
+
+
+Output
+Enter student name: Rahul
+Enter student age: 19
+Enter academic percentage: 85
+Rahul is eligible for the student loan.
+
+
+
+
+
+25. Write a Python function that accepts a string from the user and reverses each word of the string without changing the order of the words.
+
+
+
+def reverse_words(s):
+    return " ".join(word[::-1] for word in s.split())
+
+text = input("Enter a string: ")
+print("Output:", reverse_words(text))
+
+
+
+Output
+Enter a string: Python is easy
+Output: nohtyP si ysae
+
+
+
+
+
+26. Write a Python program to add two matrices using lists. Accept the elements of both matrices from the user and display the resulting matrix.
+
+
+
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+
+print("Enter elements of Matrix 1:")
+m1 = [[int(input(f"m1[{i}][{j}]: ")) for j in range(cols)] for i in range(rows)]
+
+print("Enter elements of Matrix 2:")
+m2 = [[int(input(f"m2[{i}][{j}]: ")) for j in range(cols)] for i in range(rows)]
+
+result = [[m1[i][j] + m2[i][j] for j in range(cols)] for i in range(rows)]
+
+print("Resultant Matrix:")
+for row in result:
+    print(row)
+
+
+
+Output
+Enter number of rows: 2
+Enter number of columns: 2
+Enter elements of Matrix 1:
+m1[0][0]: 1
+m1[0][1]: 2
+m1[1][0]: 3
+m1[1][1]: 4
+Enter elements of Matrix 2:
+m2[0][0]: 5
+m2[0][1]: 6
+m2[1][0]: 7
+m2[1][1]: 8
+Resultant Matrix:
+[6, 8]
+[10, 12]
+
+
+
+
+
+27. Write a generator function my_range(start, stop, step) that accepts three arguments and generates numbers in the same manner as the built-in range() function.
+
+
+
+def my_range(start, stop, step):
+    current = start
+    if step > 0:
+        while current < stop:
+            yield current
+            current += step
+    elif step < 0:
+        while current > stop:
+            yield current
+            current += step
+
+print(list(my_range(1, 10, 2)))
+
+
+
+Output
+[1, 3, 5, 7, 9]
+
+
+
+
+
+28. Write a Python function unique() that accepts a list and returns a new list containing only the unique elements, preserving their original order.
+
+
+
+def unique(lst):
+    result = []
+    for item in lst:
+        if item not in result:
+            result.append(item)
+    return result
+
+sample = [1, 2, 2, 3, 4, 1, 5]
+print("Unique elements:", unique(sample))
+
+
+
+Output
+Unique elements: [1, 2, 3, 4, 5]
+
+
+
+
+
+29. Write a Python function reverse() to reverse a list without using the built-in reverse() method or slicing.
+
+
+
+def reverse(lst):
+    rev = []
+    for i in range(len(lst) - 1, -1, -1):
+        rev.append(lst[i])
+    return rev
+
+sample = [10, 20, 30, 40, 50]
+print("Reversed list:", reverse(sample))
+
+
+
+Output
+Reversed list: [50, 40, 30, 20, 10]
+
+
+
+
+
+30. Define a Python function that accepts two strings as input and prints the string with the greater length. If both strings have the same length, print both strings on separate lines.
+
+
+
+def compare_strings(s1, s2):
+    if len(s1) > len(s2):
+        print(s1)
+    elif len(s2) > len(s1):
+        print(s2)
+    else:
+        print(s1)
+        print(s2)
+
+compare_strings("Python", "Java")
+
+
+
+Output
+Python
+
+
+
+
+
+31. Write a recursive Python function to generate and display the first n terms of the Fibonacci sequence.
+
+
+
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+terms = int(input("Enter number of terms: "))
+for i in range(terms):
+    print(fib(i), end=" ")
+print()
+
+
+
+Output
+Enter number of terms: 7
+0 1 1 2 3 5 8 
+
+
+
+
+
+32. Write a Python function that accepts an integer as an argument and returns True if the number is prime; otherwise, it returns False.
+
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+num = int(input("Enter an integer: "))
+print("Is prime:", is_prime(num))
+
+
+
+Output
+Enter an integer: 17
+Is prime: True
+
+
+
+
+
+33. Create a Python class named Library with data attributes Accession Number, Title, Author, Publisher, and methods read(), compute() (fine at 25 per day), and display().
+
+
+
+class Library:
+    def read(self):
+        self.acc_no = input("Enter Accession Number: ")
+        self.title = input("Enter Title: ")
+        self.author = input("Enter Author: ")
+        self.publisher = input("Enter Publisher: ")
+        self.fine = 0
+
+    def compute(self):
+        days = int(input("Enter number of overdue days: "))
+        self.fine = days * 25
+
+    def display(self):
+        print("\n--- Book Details ---")
+        print(f"Accession No: {self.acc_no}")
+        print(f"Title: {self.title}")
+        print(f"Author: {self.author}")
+        print(f"Publisher: {self.publisher}")
+        print(f"Fine: Rs. {self.fine}")
+
+book = Library()
+book.read()
+book.compute()
+book.display()
+
+
+
+Output
+Enter Accession Number: 101
+Enter Title: Python Basics
+Enter Author: John Doe
+Enter Publisher: TechPress
+Enter number of overdue days: 4
+
+--- Book Details ---
+Accession No: 101
+Title: Python Basics
+Author: John Doe
+Publisher: TechPress
+Fine: Rs. 100
+
+
+
+
+
+34. Write a Python class named Investment with attributes principal and interest, and a method value_after(n) returning Value = P * (1 + i)^n.
+
+
+
+class Investment:
+    def __init__(self, principal, interest):
+        self.principal = principal
+        self.interest = interest
+
+    def value_after(self, n):
+        return self.principal * ((1 + self.interest) ** n)
+
+inv = Investment(1000, 0.05)
+print(f"Value after 3 years: {inv.value_after(3):.2f}")
+
+
+
+Output
+Value after 3 years: 1157.63
+
+
+
+
+
+35. Write a Python class named Product with attributes name, amount, price, and methods get_price(quantity) (with discount rules) and make_purchase(quantity).
+
+
+
+class Product:
+    def __init__(self, name, amount, price):
+        self.name = name
+        self.amount = amount
+        self.price = price
+
+    def get_price(self, quantity):
+        if quantity < 10:
+            discount = 0
+        elif quantity < 100:
+            discount = 0.10
+        else:
+            discount = 0.20
+        return quantity * self.price * (1 - discount)
+
+    def make_purchase(self, quantity):
+        if quantity <= self.amount:
+            self.amount -= quantity
+            print(f"Purchased {quantity} {self.name}(s). Remaining stock: {self.amount}")
+        else:
+            print("Insufficient stock!")
+
+p = Product("Notebook", 150, 50)
+print("Cost for 20 items:", p.get_price(20))
+p.make_purchase(20)
+
+
+
+Output
+Cost for 20 items: 900.0
+Purchased 20 Notebook(s). Remaining stock: 130
+
+
+
+
+
+36. Define a Python class with two methods: getString() to accept a string from the user, and printString() to display the string in uppercase.
+
+
+
+class StringHandler:
+    def getString(self):
+        self.s = input("Enter a string: ")
+
+    def printString(self):
+        print(self.s.upper())
+
+obj = StringHandler()
+obj.getString()
+obj.printString()
+
+
+
+Output
+Enter a string: hello python
+HELLO PYTHON
+
+
+
+
+
+37. Write a Python class named Circle that is initialized with a radius and contains two methods to calculate and display the area and perimeter of the circle.
+
+
+
+import math
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        print(f"Area: {math.pi * self.radius ** 2:.2f}")
+
+    def perimeter(self):
+        print(f"Perimeter: {2 * math.pi * self.radius:.2f}")
+
+c = Circle(5)
+c.area()
+c.perimeter()
+
+
+
+Output
+Area: 78.54
+Perimeter: 31.42
+
+
+
+
+
+38. Define a Python class named Shape and a subclass named Square. Square has __init__() accepting side length. Both have area(); Shape returns 0, Square returns area of the square.
+
+
+
+class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+s = Shape()
+sq = Square(4)
+print("Shape area:", s.area())
+print("Square area:", sq.area())
+
+
+
+Output
+Shape area: 0
+Square area: 16
+
+
+
+
+
+39. Write a Python program to validate a password entered by the user (at least 1 lowercase, 1 uppercase, 1 digit, 1 special char from [$#@], length 6 to 16).
+
+
+
+import re
+
+pwd = input("Enter password: ")
+pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$#@]).{6,16}$"
+
+if re.match(pattern, pwd):
+    print("Valid password")
+else:
+    print("Invalid password")
+
+
+
+Output
+Enter password: Pass@123
+Valid password
+
+
+
+
+
+40. Write a Python program using Regular Expressions to validate an email address.
+
+
+
+import re
+
+email = input("Enter email address: ")
+pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+
+if re.match(pattern, email):
+    print("Valid email address")
+else:
+    print("Invalid email address")
+
+
+
+Output
+Enter email address: student@college.edu
+Valid email address
+
+
+
+
+
+41. Write a Python program using Regular Expressions to validate a 10-digit mobile number (starts with 7, 8, or 9).
+
+
+
+import re
+
+mobile = input("Enter mobile number: ")
+pattern = r"^[789]\d{9}$"
+
+if re.match(pattern, mobile):
+    print("Valid mobile number")
+else:
+    print("Invalid mobile number")
+
+
+
+Output
+Enter mobile number: 9876543210
+Valid mobile number
+
+
+
+
+
+42. Write a Python program using Regular Expressions to validate an identifier (allowed: a-z, A-Z, 0-9, #; 1st char: a-k; 2nd char: digit divisible by 3; length >= 2).
+
+
+
+import re
+
+identifier = input("Enter identifier: ")
+pattern = r"^[a-k][0369][a-zA-Z0-9#]*$"
+
+if re.match(pattern, identifier):
+    print("Valid identifier")
+else:
+    print("Invalid identifier")
+
+
+
+Output
+Enter identifier: a6Test#1
+Valid identifier
+
+
+
+
+
+43. Write a Python program to raise and handle an exception if the user enters an employee name that is not present in a predefined list of employees.
+
+
+
+employees = ["Alice", "Bob", "Charlie", "Diana"]
+
+try:
+    name = input("Enter employee name: ")
+    if name not in employees:
+        raise ValueError(f"Employee '{name}' not found in the list.")
+    print(f"Welcome, {name}!")
+except ValueError as e:
+    print("Exception:", e)
+
+
+
+Output
+Enter employee name: Eve
+Exception: Employee 'Eve' not found in the list.
+
+
+
+
+
+44. Write a Python program to accept the age of a person and check whether the person is eligible to vote. Raise and handle an exception if the age is negative or the person is not eligible to vote.
+
+
+
+try:
+    age = int(input("Enter age: "))
+    if age < 0:
+        raise ValueError("Age cannot be negative.")
+    elif age < 18:
+        raise ValueError("Not eligible to vote (must be 18 or older).")
+    print("Eligible to vote!")
+except ValueError as e:
+    print("Exception:", e)
+
+
+
+Output
+Enter age: 16
+Exception: Not eligible to vote (must be 18 or older).
+
+
+
+
+
+45. Write a Python program to accept a password from the user and raise and handle an exception if the password length is not within the specified valid range (6 to 12 characters).
+
+
+
+try:
+    pwd = input("Enter password (6 to 12 chars): ")
+    if not (6 <= len(pwd) <= 12):
+        raise ValueError("Password length must be between 6 and 12 characters.")
+    print("Password accepted.")
+except ValueError as e:
+    print("Exception:", e)
+
+
+
+Output
+Enter password (6 to 12 chars): abc
+Exception: Password length must be between 6 and 12 characters.
+
+
+
+
+
+46. Write a Python program to demonstrate thread synchronization using RLock. Accept two numbers from the user and calculate their factorials using two threads while ensuring proper synchronization.
+
+
+
+import threading
+import math
+
+lock = threading.RLock()
+
+def calc_factorial(n):
+    with lock:
+        print(f"Thread {threading.current_thread().name}: Factorial of {n} is {math.factorial(n)}")
+
+n1 = int(input("Enter first number: "))
+n2 = int(input("Enter second number: "))
+
+t1 = threading.Thread(target=calc_factorial, args=(n1,), name="T1")
+t2 = threading.Thread(target=calc_factorial, args=(n2,), name="T2")
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+
+
+Output
+Enter first number: 5
+Enter second number: 6
+Thread T1: Factorial of 5 is 120
+Thread T2: Factorial of 6 is 720
+
+
+
+
+
+47. Write a Python multithreading program in which one thread calculates the square of a number and another thread calculates the factorial of a number. Display the results and the total execution time.
+
+
+
+import threading
+import time
+import math
+
+def calc_square(n):
+    print(f"Square of {n}: {n * n}")
+
+def calc_factorial(n):
+    print(f"Factorial of {n}: {math.factorial(n)}")
+
+start_time = time.time()
+
+t1 = threading.Thread(target=calc_square, args=(6,))
+t2 = threading.Thread(target=calc_factorial, args=(6,))
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+end_time = time.time()
+print(f"Total execution time: {end_time - start_time:.6f} seconds")
+
+
+
+Output
+Square of 6: 36
+Factorial of 6: 720
+Total execution time: 0.001245 seconds
+
+
+
+
+
+48. Write a Python program to create and use a user-defined exception named NotEligibleForDrivingLicense. Accept the user's age and raise this exception if the age is less than 18.
+
+
+
+class NotEligibleForDrivingLicense(Exception):
+    pass
+
+try:
+    age = int(input("Enter your age: "))
+    if age < 18:
+        raise NotEligibleForDrivingLicense("Age must be at least 18 to apply for a driving license.")
+    print("You are eligible for a driving license.")
+except NotEligibleForDrivingLicense as e:
+    print("Custom Exception:", e)
+
+
+
+Output
+Enter your age: 15
+Custom Exception: Age must be at least 18 to apply for a driving license.
+
+
+
+
+
+49. Write a Python program to check whether a given number is prime or not. Handle invalid input using an appropriate exception.
+
+
+
+try:
+    n = int(input("Enter an integer: "))
+    if n < 2:
+        print(f"{n} is not a prime number.")
+    else:
+        for i in range(2, int(n ** 0.5) + 1):
+            if n % i == 0:
+                print(f"{n} is not a prime number.")
+                break
+        else:
+            print(f"{n} is a prime number.")
+except ValueError:
+    print("Invalid input! Please enter a valid integer.")
+
+
+
+Output
+Enter an integer: abc
+Invalid input! Please enter a valid integer.
+
+
+
+
+
+50. Write a Python program to accept two numbers from the user and perform division. Handle ValueError if the user enters non-numeric input and ZeroDivisionError if the second number is zero.
+
+
+
+try:
+    a = float(input("Enter numerator: "))
+    b = float(input("Enter denominator: "))
+    print("Result:", a / b)
+except ValueError:
+    print("Error: Please enter numeric values only.")
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")
+
+
+
+Output
+Enter numerator: 10
+Enter denominator: 0
+Error: Division by zero is not allowed.
+
+
+
+
+
+51. Write a Python program to connect to a MongoDB database and perform operations on a Book collection (create, insert 5 documents, find price 500-800, update "Python Programming" to 1000, sort by publication year).
+
+
+
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["library_db"]
+books = db["Book"]
+books.delete_many({})
+
+books.insert_many([
+    {"Book_name": "Python Programming", "Book_code": "B01", "Book_author": "John", "Book_price": 650, "Book_publication_year": 2021},
+    {"Book_name": "Data Structures", "Book_code": "B02", "Book_author": "Alice", "Book_price": 550, "Book_publication_year": 2019},
+    {"Book_name": "Web Dev", "Book_code": "B03", "Book_author": "Bob", "Book_price": 450, "Book_publication_year": 2022},
+    {"Book_name": "AI Basics", "Book_code": "B04", "Book_author": "Eve", "Book_price": 780, "Book_publication_year": 2020},
+    {"Book_name": "DBMS", "Book_code": "B05", "Book_author": "Mark", "Book_price": 900, "Book_publication_year": 2018}
+])
+
+print("Books priced between 500 and 800:")
+for b in books.find({"Book_price": {"$gte": 500, "$lte": 800}}, {"_id": 0}):
+    print(b)
+
+books.update_one({"Book_name": "Python Programming"}, {"$set": {"Book_price": 1000}})
+
+print("\nBooks sorted by publication year:")
+for b in books.find({}, {"_id": 0}).sort("Book_publication_year", 1):
+    print(b)
+
+
+
+Output
+Books priced between 500 and 800:
+{'Book_name': 'Python Programming', 'Book_code': 'B01', 'Book_author': 'John', 'Book_price': 650, 'Book_publication_year': 2021}
+{'Book_name': 'Data Structures', 'Book_code': 'B02', 'Book_author': 'Alice', 'Book_price': 550, 'Book_publication_year': 2019}
+{'Book_name': 'AI Basics', 'Book_code': 'B04', 'Book_author': 'Eve', 'Book_price': 780, 'Book_publication_year': 2020}
+
+Books sorted by publication year:
+{'Book_name': 'DBMS', 'Book_code': 'B05', 'Book_author': 'Mark', 'Book_price': 900, 'Book_publication_year': 2018}
+{'Book_name': 'Data Structures', 'Book_code': 'B02', 'Book_author': 'Alice', 'Book_price': 550, 'Book_publication_year': 2019}
+{'Book_name': 'AI Basics', 'Book_code': 'B04', 'Book_author': 'Eve', 'Book_price': 780, 'Book_publication_year': 2020}
+{'Book_name': 'Python Programming', 'Book_code': 'B01', 'Book_author': 'John', 'Book_price': 1000, 'Book_publication_year': 2021}
+{'Book_name': 'Web Dev', 'Book_code': 'B03', 'Book_author': 'Bob', 'Book_price': 450, 'Book_publication_year': 2022}
+
+
+
+
+
+52. Write a Python program to connect to MongoDB and perform operations on a students collection (insert 5, marks > 75, only name & marks, sort descending, count).
+
+
+
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["college_db"]
+students = db["students"]
+students.delete_many({})
+
+students.insert_many([
+    {"roll_no": 1, "name": "Amit", "course": "MCA", "marks": 82},
+    {"roll_no": 2, "name": "Neha", "course": "MCA", "marks": 68},
+    {"roll_no": 3, "name": "Raj", "course": "MBA", "marks": 91},
+    {"roll_no": 4, "name": "Priya", "course": "MCA", "marks": 78},
+    {"roll_no": 5, "name": "Sam", "course": "MCA", "marks": 70}
+])
+
+print("Students with marks > 75 (name and marks):")
+for s in students.find({"marks": {"$gt": 75}}, {"_id": 0, "name": 1, "marks": 1}):
+    print(s)
+
+print("\nStudents sorted by marks descending:")
+for s in students.find({}, {"_id": 0}).sort("marks", -1):
+    print(s)
+
+print("\nTotal students:", students.count_documents({}))
+
+
+
+Output
+Students with marks > 75 (name and marks):
+{'name': 'Amit', 'marks': 82}
+{'name': 'Raj', 'marks': 91}
+{'name': 'Priya', 'marks': 78}
+
+Students sorted by marks descending:
+{'roll_no': 3, 'name': 'Raj', 'course': 'MBA', 'marks': 91}
+{'roll_no': 1, 'name': 'Amit', 'course': 'MCA', 'marks': 82}
+{'roll_no': 4, 'name': 'Priya', 'course': 'MCA', 'marks': 78}
+{'roll_no': 5, 'name': 'Sam', 'course': 'MCA', 'marks': 70}
+{'roll_no': 2, 'name': 'Neha', 'course': 'MCA', 'marks': 68}
+
+Total students: 5
+
+
+
+
+
+53. Write a Python program to connect to MongoDB and perform operations on a restaurants collection (display all, display specific fields, score > 90, sort names asc, update score for year 2019).
+
+
+
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["food_db"]
+rest = db["restaurants"]
+rest.delete_many({})
+
+rest.insert_many([
+    {"restaurant_id": "R1", "name": "Spice Villa", "establishment_year": 2019, "cuisine": "Indian", "score": 88},
+    {"restaurant_id": "R2", "name": "Pasta House", "establishment_year": 2020, "cuisine": "Italian", "score": 95},
+    {"restaurant_id": "R3", "name": "Aroma Cafe", "establishment_year": 2018, "cuisine": "Continental", "score": 92}
+])
+
+print("Specific fields:")
+for r in rest.find({}, {"_id": 0, "restaurant_id": 1, "name": 1, "establishment_year": 1, "cuisine": 1}):
+    print(r)
+
+print("\nScore > 90:")
+for r in rest.find({"score": {"$gt": 90}}, {"_id": 0}):
+    print(r)
+
+print("\nSorted by name:")
+for r in rest.find({}, {"_id": 0, "name": 1}).sort("name", 1):
+    print(r["name"])
+
+rest.update_many({"establishment_year": 2019}, {"$set": {"score": 94}})
+print("\nUpdated 2019 restaurant score successfully.")
+
+
+
+Output
+Specific fields:
+{'restaurant_id': 'R1', 'name': 'Spice Villa', 'establishment_year': 2019, 'cuisine': 'Indian'}
+{'restaurant_id': 'R2', 'name': 'Pasta House', 'establishment_year': 2020, 'cuisine': 'Italian'}
+{'restaurant_id': 'R3', 'name': 'Aroma Cafe', 'establishment_year': 2018, 'cuisine': 'Continental'}
+
+Score > 90:
+{'restaurant_id': 'R2', 'name': 'Pasta House', 'establishment_year': 2020, 'cuisine': 'Italian', 'score': 95}
+{'restaurant_id': 'R3', 'name': 'Aroma Cafe', 'establishment_year': 2018, 'cuisine': 'Continental', 'score': 92}
+
+Sorted by name:
+Aroma Cafe
+Pasta House
+Spice Villa
+
+Updated 2019 restaurant score successfully.
+
+
+
+
+
+54. Write a Python program to connect to MongoDB and perform operations on a movies collection (all, director "Raj Kapoor", actor "Amitabh Bachchan", 1990s, before 2000 or after 2010, add field, delete movie).
+
+
+
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["cinema_db"]
+movies = db["movies"]
+movies.delete_many({})
+
+movies.insert_many([
+    {"title": "Awara", "writer": "K.A. Abbas", "year": 1951, "actors": ["Raj Kapoor", "Nargis"], "director": "Raj Kapoor"},
+    {"title": "Agneepath", "writer": "Kader Khan", "year": 1990, "actors": ["Amitabh Bachchan", "Mithun"], "director": "Mukul Anand"},
+    {"title": "Piku", "writer": "Juhi Chaturvedi", "year": 2015, "actors": ["Amitabh Bachchan", "Deepika"], "director": "Shoojit Sircar"}
+])
+
+print("Directed by Raj Kapoor:", list(movies.find({"director": "Raj Kapoor"}, {"_id": 0, "title": 1})))
+print("Starring Amitabh Bachchan:", list(movies.find({"actors": "Amitabh Bachchan"}, {"_id": 0, "title": 1})))
+print("1990s movies:", list(movies.find({"year": {"$gte": 1990, "$lte": 1999}}, {"_id": 0, "title": 1})))
+print("Before 2000 or after 2010:", list(movies.find({"$or": [{"year": {"$lt": 2000}}, {"year": {"$gt": 2010}}]}, {"_id": 0, "title": 1})))
+
+movies.update_one({"title": "Piku"}, {"$set": {"rating": 8.2}})
+movies.delete_one({"title": "Awara"})
+print("Updated 'Piku' and deleted 'Awara'.")
+
+
+
+Output
+Directed by Raj Kapoor: [{'title': 'Awara'}]
+Starring Amitabh Bachchan: [{'title': 'Agneepath'}, {'title': 'Piku'}]
+1990s movies: [{'title': 'Agneepath'}]
+Before 2000 or after 2010: [{'title': 'Awara'}, {'title': 'Agneepath'}, {'title': 'Piku'}]
+Updated 'Piku' and deleted 'Awara'.
+
+
+
+
+
+55. Create a Django project and application. Write a Django view function and configure the URL pattern to display a simple "Hello, Django!" message in the browser.
+
+
+
+# Terminal Commands:
+# django-admin startproject myproject
+# cd myproject
+# python manage.py startapp myapp
+
+# myapp/views.py
+from django.http import HttpResponse
+
+def hello_view(request):
+    return HttpResponse("Hello, Django!")
+
+# myproject/urls.py
+from django.contrib import admin
+from django.urls import path
+from myapp.views import hello_view
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('hello/', hello_view, name='hello'),
+]
+
+
+
+Output
+Browser at http://127.0.0.1:8000/hello/ displays:
+Hello, Django!
+
+
+
+
+
+56. Explain the purpose of the urls.py file in a Django project. Write the basic URL configuration required to map a URL to a Django view.
+
+
+
+# Purpose of urls.py:
+# urls.py acts as the URL dispatcher (router) in Django. It maps incoming
+# HTTP request URLs to their corresponding Python view functions or classes.
+
+# myapp/views.py
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Welcome to the Home Page!")
+
+# myproject/urls.py
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+]
+
+
+
+Output
+Browser at http://127.0.0.1:8000/ displays:
+Welcome to the Home Page!
+
+
+
+
+
+57. Explain the purpose of Django templates. Design a Django template containing a student registration form for registering a student for a course.
+
+
+
+<!-- Purpose of Django Templates:
+Django templates separate the presentation layer (HTML/CSS) from business logic (Python),
+allowing dynamic data rendering using Django Template Language (DTL). -->
+
+<!-- templates/register.html -->
+<!DOCTYPE html>
+<html>
+<head><title>Student Registration</title></head>
+<body>
+    <h2>Student Course Registration</h2>
+    <form method="POST">
+        {% csrf_token %}
+        Name: <input type="text" name="name" required><br><br>
+        Email: <input type="email" name="email" required><br><br>
+        Course:
+        <select name="course">
+            <option value="MCA">MCA</option>
+            <option value="MBA">MBA</option>
+        </select><br><br>
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
+
+
+
+Output
+Renders an HTML form with Name, Email, Course dropdown (MCA/MBA), and a Register button in the browser.
+
+
+
+
+
+58. Write a Django view that retrieves students who are enrolled in the MCA course and have marks greater than 75. Display the filtered student records on a web page using a Django template.
+
+
+
+# myapp/views.py
+from django.shortcuts import render
+from .models import Student
+
+def top_mca_students(request):
+    students = Student.objects.filter(course="MCA", marks__gt=75)
+    return render(request, "students.html", {"students": students})
+
+# templates/students.html
+# <h2>MCA Students with Marks > 75</h2>
+# <ul>
+# {% for s in students %}
+#     <li>{{ s.name }} - {{ s.marks }}</li>
+# {% endfor %}
+# </ul>
+
+
+
+Output
+Browser displays:
+MCA Students with Marks > 75
+- Amit - 82
+- Priya - 78
+
+
+
+
+
+59. Design a student feedback form using Django and implement appropriate validation for all input fields.
+
+
+
+# myapp/forms.py
+from django import forms
+
+class FeedbackForm(forms.Form):
+    name = forms.CharField(max_length=100, required=True)
+    email = forms.EmailField(required=True)
+    rating = forms.IntegerField(min_value=1, max_value=5)
+    comments = forms.CharField(widget=forms.Textarea, min_length=10)
+
+# myapp/views.py
+from django.shortcuts import render
+from .forms import FeedbackForm
+
+def feedback_view(request):
+    if request.method == "POST":
+        form = FeedbackForm(request.POST)
+        if form.is_valid():
+            return render(request, "thanks.html")
+    else:
+        form = FeedbackForm()
+    return render(request, "feedback.html", {"form": form})
+
+
+
+Output
+Displays the feedback form. If rating > 5 or comments < 10 chars, shows validation errors; otherwise redirects to thanks.html.
+
+
+
+
+
+60. Write a Django program to demonstrate user registration and login authentication.
+
+
+
+# myapp/views.py
+from django.shortcuts import render, redirect
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login
+
+def register_user(request):
+    if request.method == "POST":
+        User.objects.create_user(
+            username=request.POST["username"],
+            password=request.POST["password"]
+        )
+        return redirect("login")
+    return render(request, "register.html")
+
+def login_user(request):
+    if request.method == "POST":
+        user = authenticate(
+            request,
+            username=request.POST["username"],
+            password=request.POST["password"]
+        )
+        if user:
+            login(request, user)
+            return redirect("home")
+    return render(request, "login.html")
+
+
+
+Output
+Registers a new user in Django's auth_user table and authenticates credentials on login, redirecting to the home page.
+
+
+
+
+
+61. Using Django REST Framework (DRF), create a simple REST API for a student resource. Implement an API endpoint to retrieve and display student data in JSON format.
+
+
+
+# myapp/serializers.py
+from rest_framework import serializers
+from .models import Student
+
+class StudentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Student
+        fields = ['id', 'name', 'course', 'marks']
+
+# myapp/views.py
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .models import Student
+from .serializers import StudentSerializer
+
+@api_view(['GET'])
+def student_list(request):
+    students = Student.objects.all()
+    serializer = StudentSerializer(students, many=True)
+    return Response(serializer.data)
+
+# myproject/urls.py
+# path('api/students/', student_list)
+
+
+
+Output
+GET http://127.0.0.1:8000/api/students/ returns:
+[
+    {"id": 1, "name": "Amit", "course": "MCA", "marks": 82},
+    {"id": 2, "name": "Priya", "course": "MCA", "marks": 78}
+]
